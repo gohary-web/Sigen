@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Blue Login - Verify Button</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-sky: #00BFFF; /* الأزرق السماوي */
+            --wave-outline: #000000; /* الحواف السوداء */
+            --bg-white: #ffffff;
+            --input-border: #f0f0f0;
+            --text-gray: #b0b0b0;
+            --label-gray: #d1d1d1;
+            --button-hover: #009acc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* الجزء العلوي - أزرق سماوي */
+        .header-section {
+            background-color: var(--primary-sky);
+            height: 35vh;
+            min-height: 250px;
+            padding: 60px 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* اللوجو في اليمين */
+        .logo-container {
+            position: absolute;
+            top: 40px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .main-logo {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: var(--primary-sky);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .logo-spinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            border-top: 2px solid rgba(255,255,255,0.8);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .welcome-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .login-title {
+            color: white;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* الموجة مع الحواف السوداء */
+        .wave-container {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+        }
+
+        .wave-path {
+            fill: var(--bg-white);
+            stroke: var(--wave-outline);
+            stroke-width: 3px;
+        }
+
+        /* حاوية النموذج */
+        .form-container {
+            padding: 40px 30px;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .field-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: white;
+            padding: 0 8px;
+            font-size: 11px;
+            color: var(--label-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 1;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1.5px solid var(--input-border);
+            border-radius: 15px;
+            font-size: 15px;
+            background-color: #fafafa;
+            color: #333;
+            outline: none;
+        }
+
+        .lock-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            opacity: 0.3;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .switch {
+            width: 38px;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            margin-right: 10px;
+            position: relative;
+        }
+
+        .switch::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+        }
+
+        .forgot-pass {
+            font-size: 13px;
+            color: var(--text-gray);
+            text-decoration: none;
+        }
+
+        /* زر التحقق الجديد */
+        .verify-button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-sky);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 191, 255, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .verify-button:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 191, 255, 0.4);
+        }
+
+        .verify-button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <div class="logo-container">
+            <div class="logo-spinner"></div>
+            <div class="main-logo">
+                <span>EX</span> 
+            </div>
+        </div>
+
+        <p class="welcome-text">Welcome Back</p>
+        <h1 class="login-title">Log In!</h1>
+        
+        <div class="wave-container">
+            <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path class="wave-path" d="M0,160L48,176C96,192,192,224,288,229.3C384,235,480,213,576,181.3C672,149,768,107,864,106.7C960,107,1056,149,1152,170.7C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="input-wrapper">
+            <span class="field-label">Email Address</span>
+            <input type="email" class="input-field" placeholder="Enter your email">
+        </div>
+
+        <div class="input-wrapper">
+            <span class="field-label">Password</span>
+            <input type="password" class="input-field" placeholder="Enter your password">
+            <img src="https://img.icons8.com/material-outlined/24/000000/lock.png" class="lock-icon" alt="lock">
+        </div>
+
+        <div class="footer-links">
+            <div class="remember-me">
+                <div class="switch"></div>
+                Remember me
+            </div>
+            <a href="#" class="forgot-pass">Forgot password?</a>
+        </div>
+
+        <button class="verify-button">sign</button>
+    </div>
+
+</body>
+</html>
